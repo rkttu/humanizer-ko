@@ -28,6 +28,17 @@ npx skills add rkttu/humanizer-ko --global --agent claude-code --skill humanizer
 
 다른 에이전트에 직접 설치하려면 그 에이전트의 스킬 디렉터리 안에 `humanizer-ko` 폴더를 만들고 [`SKILL.md`](SKILL.md), [`references/`](references/patterns.md), [`LICENSE`](LICENSE)를 같은 구조로 복사하세요.
 
+### Microsoft Copilot
+
+[GitHub Releases](https://github.com/rkttu/humanizer-ko/releases)에서 `humanizer-ko-copilot.zip`을 받아 사용 환경에 맞게 업로드하세요.
+
+- **Microsoft 365 Copilot Chat**에서 `Agents → More agents → Add 옆 메뉴 → Upload skill`로 업로드합니다. [Copilot Chat 스킬 업로드](https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills#upload-the-skill)
+- **Microsoft Copilot Studio**의 Microsoft Copilot harness 에이전트에서 `Build → Skills → Add skill → Upload a skill`로 업로드합니다. [Copilot Studio 스킬 업로드](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing)
+
+Word 파일을 첨부하고 “번역투를 줄이고 교정본을 Word 파일로 돌려줘”처럼 요청하세요. 첨부 파일 읽기와 `원본명-교정본.docx` 생성에는 Copilot의 파일 기능을 사용합니다. 사용 환경에서 첨부와 파일 다운로드를 지원하는지 확인하세요.
+
+GitHub Actions는 `main`을 대상으로 한 PR과 `main` 푸시에서 ZIP을 빌드합니다. 빌드 결과는 실행 내역의 Artifacts에서 받을 수 있습니다. `v1.0.0`과 같은 버전 태그를 푸시하면 같은 ZIP을 GitHub Release에 게시합니다. ZIP에는 교정 지침, 26가지 패턴과 예시, MIT 라이선스가 들어 있습니다. [빌드 실행 내역](https://github.com/rkttu/humanizer-ko/actions/workflows/copilot-skill-pack.yml)
+
 ## 사용
 
 Codex에서는 `$humanizer-ko`, Claude Code에서는 `/humanizer-ko`를 입력한 뒤 고칠 글을 붙여 넣으세요. 평소처럼 한국어로 요청해도 됩니다.
